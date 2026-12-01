@@ -1,10 +1,185 @@
+import '@mantine/core/styles.css'
+import {
+    DEFAULT_THEME,
+    ActionIcon,
+    Container,
+    Group,
+    MantineProvider,
+    Stack,
+    Text,
+    Title,
+    Space,
+    SimpleGrid,
+    Card,
+    Image
+} from '@mantine/core'
+import {
+    IconBrandGithub,
+    IconBrandReddit,
+    IconBrandTwitch,
+    IconBrandTwitter,
+    IconExternalLink,
+    IconExternalLinkOff
+} from '@tabler/icons-react'
+
+function HeaderSocialMedia() {
+    return <Group>
+        <ActionIcon c={'dimmed'} component={'a'} href={'https://github.com/jarrodnorwell'} target={'_blank'} variant={'transparent'}>
+            <IconBrandGithub />
+        </ActionIcon>
+        <ActionIcon c={'red'} component={'a'} href={'https://reddit.com/u/antique_codes'} target={'_blank'} variant={'transparent'}>
+            <IconBrandReddit />
+        </ActionIcon>
+        <ActionIcon c={'violet'} component={'a'} href={'https://twitch.tv/antique_codes'} target={'_blank'} variant={'transparent'}>
+            <IconBrandTwitch />
+        </ActionIcon>
+        <ActionIcon c={'blue'} component={'a'} href={'https://twitter.com/antique_codes'} target={'_blank'} variant={'transparent'}>
+            <IconBrandTwitter />
+        </ActionIcon>
+    </Group>
+}
+
+function HeaderTitleSubtitle() {
+    return <Stack>
+        <Title order={1}>Jarrod Norwell</Title>
+        <Text c={'dimmed'}>28. Australian. Software Developer</Text>
+    </Stack>
+}
+
+function MainAbout() {
+    return <Stack>
+        <Group>
+            <Title order={2}>About</Title>
+            <Title c={'dimmed'} order={2}>Jarrod Norwell</Title>
+        </Group>
+        <Text c={'dimmed'}>
+            Jarrod Norwell is a self-taught software developer born in Narrogin, Western Australia, with over 16 years of experience across nine programming languages. His expertise spans software engineering, cross-platform application development, low-level systems programming, and emulation development
+        </Text>
+    </Stack>
+}
+
+function MainProjectsApplications() {
+    return <Stack>
+        <Group>
+            <Title order={2}>Projects</Title>
+            <Title c={'dimmed'} order={2}>Applications</Title>
+        </Group>
+        <SimpleGrid cols={{ base: 1, sm: 3 }}>
+            <Card p={'lg'} pb={0} radius={'xl'} shadow={'lg'} withBorder>
+                <Stack>
+                    <Group>
+                        <Image src={'/folium/small_square.png'} h={50} w={'auto'} />
+                    </Group>
+                    <Title order={3}>Folium</Title>
+                    <Text c={'dimmed'}>Folium is a beautifully designed emulation app bringing retro gaming to Apple devices</Text>
+                    <Space />
+                    <Image fit={'cover'} style={{ objectPosition: 'top' }} src={'/folium/sony/ps1/emulation.png'} h={960 / 1.66} />
+                </Stack>
+            </Card>
+        </SimpleGrid>
+    </Stack>
+}
+
+/*
+function MainProjectsEmulators() {
+    return <Stack>
+        <Group>
+            <Title order={2}>Projects</Title>
+            <Title c={'dimmed'} order={2}>Emulators</Title>
+        </Group>
+        <SimpleGrid cols={{ base: 1 }}>
+            <Card radius={'lg'} shadow={'lg'} withBorder></Card>
+        </SimpleGrid>
+    </Stack>
+}
+*/
+
+function MainExperienceCompanies() {
+    return <Stack>
+        <Group>
+            <Title order={2}>Experience</Title>
+            <Title c={'dimmed'} order={2}>Companies</Title>
+        </Group>
+
+        <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Australian Karaoke</Title>
+                    <ActionIcon c={'red'} variant={'transparent'}>
+                        <IconExternalLinkOff />
+                    </ActionIcon>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Group>
+                        <Title order={3}>Beeper</Title>
+                        <Title c={'dimmed'} order={3}>(formerly Texts)</Title>
+                    </Group>
+                    <ActionIcon c={'blue'} component={'a'} href={'https://beeper.com'} target={'_blank'} variant={'transparent'}>
+                        <IconExternalLink />
+                    </ActionIcon>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Blueprint Health & Fitness</Title>
+                    <ActionIcon c={'red'} variant={'transparent'}>
+                        <IconExternalLinkOff />
+                    </ActionIcon>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Seniors Discounts</Title>
+                    <ActionIcon c={'red'} variant={'transparent'}>
+                        <IconExternalLinkOff />
+                    </ActionIcon>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Wopadu</Title>
+                    <ActionIcon c={'red'} variant={'transparent'}>
+                        <IconExternalLinkOff />
+                    </ActionIcon>
+                </Group>
+            </Card>
+        </SimpleGrid>
+    </Stack>
+}
+
+function FooterCopyright() {
+    const date = new Date()
+
+    return <Text ta={'center'}>&copy; {date.getFullYear()} Jarrod Norwell</Text>
+}
+
+export default function Home() {
+    return <MantineProvider defaultColorScheme={'auto'} theme={{ ...DEFAULT_THEME }}>
+        <Container py={'xl'} size={'lg'}>
+            <HeaderSocialMedia />
+            <Space h={'xl'} />
+            <HeaderTitleSubtitle />
+            <Space h={'xl'} />
+            <MainAbout />
+            <Space h={'xl'} />
+            <MainExperienceCompanies />
+            <Space h={'xl'} />
+            <MainProjectsApplications />
+            <Space h={'xl'} />
+            <FooterCopyright />
+        </Container>
+    </MantineProvider>
+}
+
+/*
 import '@mantine/core/styles.css';
 import { ActionIcon, Container, Flex, Group, MantineProvider, Stack, Text, Title, Avatar, SimpleGrid, Menu, Tooltip, Anchor, Center, Space, Button } from '@mantine/core';
 import { theme } from '../theme';
 import { IconBrandCpp, IconBrandCss3, IconBrandGithub, IconBrandHtml5, IconBrandJavascript, IconBrandKotlin, IconBrandPython, IconBrandReddit, IconBrandSwift, IconBrandTwitch, IconBrandTwitter, IconBrandTypescript, IconPlus, IconQuestionMark } from '@tabler/icons-react';
 import { useDisclosure, useOs } from '@mantine/hooks';
 
-/*
 interface CompanyProp {
     colour: string
     icon?: string
@@ -53,7 +228,6 @@ function CompanyElement(prop: CompanyProp) {
         )
     }
 }
-    */
 
 export default function Home() {
     const [opened, { toggle }] = useDisclosure(true)
@@ -202,70 +376,8 @@ export default function Home() {
                             </SimpleGrid>
                         </Stack>
                     </div>
-
-                    {/*<Space h={'xl'} />
-
-                    <Button color={'dimmed'} onClick={toggle} radius={'xl'} size={'md'} variant={'light'}>{opened ? 'Show More' : 'Show Less'}</Button>
-
-                    <div hidden={opened}>
-                        <Space h={'xl'} />
-
-                        <Stack>
-                            <Title order={2} ta={'center'}>Previous Companies</Title>
-
-                            <Group justify={'center'}>
-                                {
-                                    [
-                                        { colour: 'violet', icon: undefined, initials: 'AK', radius: 'md', title: 'Australian Karaoke', url: 'australiankaraoke.com.au', details: undefined },
-                                        { colour: 'blue', icon: undefined, initials: 'BHF', radius: 'md', title: 'Blueprint Health & Fitness', url: undefined, details: 'Owner turned out to be a convicted paedophile' },
-                                        { colour: 'pink', icon: undefined, initials: 'OT', radius: 'md', title: 'OrderThai', url: 'https://honeycombsoftwares.com/portfolio/orderthai', details: 'Closed down due to a compromised server resulting in data loss' },
-                                        { colour: 'blue', icon: 'companies/texts', initials: undefined, radius: 0, title: 'Texts', url: 'texts.com', details: undefined },
-                                        { colour: 'orange', icon: undefined, initials: 'UV', radius: 'md', title: 'UseVerb', url: 'useverb.com', details: undefined },
-                                        { colour: 'green', icon: undefined, initials: 'W', radius: 'md', title: 'Wopadu', url: undefined, details: 'Closed down to a limited userbase' }
-                                    ].map((element) => (
-                                        <CompanyElement {...element} />
-                                    ))
-                                }
-                            </Group>
-                        </Stack>
-
-                        <Space h={'xl'} />
-
-                        <Stack>
-                            <Title order={2} ta={'center'}>Programming Languages</Title>
-
-                            <SimpleGrid cols={['android', 'ios'].includes(useOs()) ? 5 : 10}>
-                                {
-                                    [
-                                        { colour: 'dimmed', icon: <IconBrandCpp />, radius: 'md', title: 'C++', years: '7' },
-                                        { colour: 'blue', icon: <IconBrandCss3 />, radius: 'md', title: 'CSS', years: '4' },
-                                        { colour: 'orange', icon: <IconBrandHtml5 />, radius: 'md', title: 'HTML', years: '4' },
-                                        { colour: 'yellow', icon: <IconBrandJavascript />, radius: 'md', title: 'JavaScript', years: '4' },
-                                        { colour: 'violet', icon: <IconBrandKotlin />, radius: 'md', title: 'Kotlin', years: '6' },
-                                        { colour: 'dimmed', icon: <IconQuestionMark />, radius: 'md', title: 'Objective-C', years: '13' },
-                                        { colour: 'dimmed', icon: <IconBrandPython />, radius: 'md', title: 'Python', years: '9' },
-                                        { colour: 'orange', icon: <IconBrandSwift />, radius: 'md', title: 'Swift', years: '11' },
-                                        { colour: 'blue', icon: <IconBrandTypescript />, radius: 'md', title: 'TypeScript', years: '4' }
-                                    ].map((element) => (
-                                        <Tooltip label={
-                                            <Stack gap={0}>
-                                                <Text>{element.title}</Text>
-                                                <Text c={'dimmed'} size={'sm'}>{`${element.years} years`}</Text>
-                                            </Stack>
-                                        }>
-                                            <Avatar color={element.colour} radius={element.radius} size={'md'} src={`/${element.icon}.png`}>{element.icon}</Avatar>
-                                        </Tooltip>
-                                    ))
-                                }
-
-                                <Avatar color={'dimmed'} radius={'md'} size={'md'}>
-                                    <IconPlus />
-                                </Avatar>
-                            </SimpleGrid>
-                        </Stack>
-                    </div>*/}
                 </Flex>
             </Container>
         </MantineProvider>
     )
-}
+}*/
