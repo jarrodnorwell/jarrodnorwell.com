@@ -18,6 +18,7 @@ import {
     IconBrandReddit,
     IconBrandTwitch,
     IconBrandTwitter,
+    IconCalendarClock,
     IconExternalLink,
     IconExternalLinkOff
 } from '@tabler/icons-react'
@@ -70,7 +71,12 @@ function MainProjectsApplications() {
                     <Group>
                         <Image src={'/folium/small_square.png'} h={50} w={'auto'} />
                     </Group>
-                    <Title order={3}>Folium</Title>
+                    <Group>
+                        <Title order={3}>Folium</Title>
+                        <ActionIcon c={'blue'} variant={'transparent'}>
+                            <IconExternalLink size={DEFAULT_THEME.headings.sizes.h3.fontSize} />
+                        </ActionIcon>
+                    </Group>
                     <Text c={'dimmed'}>Folium is a beautifully designed emulation app bringing retro gaming to Apple devices</Text>
                     <Space />
                     <Image fit={'cover'} style={{ objectPosition: 'top' }} src={'/folium/sony/ps1/emulation.png'} h={960 / 1.66} />
@@ -149,6 +155,116 @@ function MainExperienceCompanies() {
     </Stack>
 }
 
+function MainExperienceLanguages() {
+    return <Stack>
+        <Group>
+            <Title order={2}>Experience</Title>
+            <Title c={'dimmed'} order={2}>Languages</Title>
+        </Group>
+
+        <SimpleGrid cols={{ base: 1, sm: 4 }}>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>C++</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'blue'} order={3}>8</Title>
+                        <ActionIcon c={'blue'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>CSS</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'grape'} order={3}>5</Title>
+                        <ActionIcon c={'grape'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>HTML</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'orange'} order={3}>5</Title>
+                        <ActionIcon c={'orange'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>JavaScript</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'yellow'} order={3}>5</Title>
+                        <ActionIcon c={'yellow'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Kotlin</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'violet'} order={3}>7</Title>
+                        <ActionIcon c={'violet'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Objective-C</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'cyan'} order={3}>16</Title>
+                        <ActionIcon c={'cyan'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Python</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'indigo'} order={3}>10</Title>
+                        <ActionIcon c={'indigo'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>Swift</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'orange'} order={3}>12</Title>
+                        <ActionIcon c={'orange'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+            <Card p={'lg'} radius={'xl'} shadow={'lg'} withBorder>
+                <Group justify={'space-between'}>
+                    <Title order={3}>TypeScript</Title>
+                    <Group gap={'xs'}>
+                        <Title c={'blue'} order={3}>5</Title>
+                        <ActionIcon c={'blue'} variant={'transparent'}>
+                            <IconCalendarClock />
+                        </ActionIcon>
+                    </Group>
+                </Group>
+            </Card>
+        </SimpleGrid>
+    </Stack>
+}
 function FooterCopyright() {
     const date = new Date()
 
@@ -165,6 +281,8 @@ export default function Home() {
             <MainAbout />
             <Space h={'xl'} />
             <MainExperienceCompanies />
+            <Space h={'xl'} />
+            <MainExperienceLanguages />
             <Space h={'xl'} />
             <MainProjectsApplications />
             <Space h={'xl'} />
